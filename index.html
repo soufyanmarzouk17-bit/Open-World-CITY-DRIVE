@@ -2,27 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CITY DRIVE — Open World</title>
+<meta name="theme-color" content="#101820">
+<title>THANDER STATUS — Open World</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <div id="menu" class="screen">
-  <div class="brand"><span class="brand-mark">CD</span><div><div class="eyebrow">OPEN WORLD EXPERIENCE</div><h1>CITY <span>DRIVE</span></h1></div></div>
-  <p class="intro">Your city. Your road. Your rules.</p>
-  <div class="menu-actions"><button id="playBtn" class="primary">DRIVE NOW <span>→</span></button><button id="garageBtn">GARAGE & PLATE</button></div>
+  <div class="brand"><span class="brand-mark">TS</span><div><div class="eyebrow">OPEN WORLD DRIVING EXPERIENCE</div><h1>THANDER <span>STATUS</span></h1></div></div>
+  <p class="intro">OWN THE STREETS. MAKE YOUR STATUS.</p>
+  <div class="menu-actions"><button id="playBtn" class="primary">ENTER THE CITY <span>→</span></button><button id="garageBtn">GARAGE & IDENTITY</button></div>
   <div class="menu-foot"><span>FREE ROAM · CITY DISTRICT 01</span><span>WASD / ARROWS TO DRIVE</span></div>
 </div>
 <div id="garage" class="panel hidden">
-  <button class="close" id="closeGarage">✕</button><div class="eyebrow">PERSONALIZE YOUR RIDE</div><h2>YOUR GARAGE</h2>
-  <label>License plate<input id="plateInput" maxlength="10" value="CITY 2026"></label>
-  <label>Paint<select id="paint"><option value="#d9dde2">Silver</option><option value="#111827">Midnight black</option><option value="#b51f2b">Racing red</option><option value="#174d9b">Deep blue</option></select></label>
+  <button class="close" id="closeGarage">✕</button><div class="eyebrow">PERSONALIZE YOUR RIDE</div><h2>VEHICLE IDENTITY</h2>
+  <label>LICENSE PLATE<input id="plateInput" maxlength="16" value="THANDER STATUS"></label>
+  <label>BODY PAINT<select id="paint"><option value="#10141b">Obsidian black</option><option value="#d9dde2">Silver</option><option value="#b51f2b">Racing red</option><option value="#174d9b">Deep blue</option><option value="#e0b94f">Gold</option></select></label>
   <button class="primary" id="saveGarage">SAVE CHANGES</button>
 </div>
 <div id="hud" class="hidden">
-  <div class="hud-top"><div class="hud-logo">CITY<span>DRIVE</span></div><div class="location">◉ DOWNTOWN DISTRICT</div><button id="backBtn">EXIT TO MENU</button></div>
-  <div class="speed"><strong id="speed">000</strong><span>KM/H</span></div>
-  <div class="hud-bottom"><div><small>TRANSMISSION</small><b id="gear">N</b></div><div class="plate-display" id="plateDisplay">CITY 2026</div><div class="help">WASD / ARROWS · SPACE HANDBRAKE · C CAMERA</div></div>
+  <div class="hud-top"><div class="hud-logo">THANDER <span>STATUS</span></div><div class="location">◉ DOWNTOWN DISTRICT</div><button id="backBtn">EXIT TO MENU</button></div>
+  <div class="hud-right"><div class="speed"><strong id="speed">000</strong><span>KM/H</span></div><canvas id="minimap" width="150" height="150"></canvas></div>
+  <div id="impact" class="impact hidden">IMPACT</div>
+  <div class="hud-bottom"><div><small>GEAR</small><b id="gear">N</b></div><div><small>TRAFFIC</small><b id="trafficCount">08</b></div><div class="plate-display" id="plateDisplay">THANDER STATUS</div><div class="help">WASD DRIVE · SPACE HANDBRAKE · C CAMERA</div></div>
 </div>
-<div id="loading" class="hidden">PREPARING YOUR CITY…</div>
+<div id="loading" class="hidden">BUILDING YOUR CITY…</div>
 <script type="module" src="./game.js"></script>
 </body></html>
