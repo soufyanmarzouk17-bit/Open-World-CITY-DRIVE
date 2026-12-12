@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101820">
-<title>THANDER STATUS — Open World</title>
-<link rel="stylesheet" href="./style.css?v=4063821">
+<title>THANDER STATUS — Mercedes 190E City Drive</title>
+<link rel="stylesheet" href="./style.css?v=mercedes-190e">
 </head>
 <body>
 <div id="menu" class="screen">
   <div class="brand"><span class="brand-mark">TS</span><div><div class="eyebrow">OPEN WORLD DRIVING EXPERIENCE</div><h1>THANDER <span>STATUS</span></h1></div></div>
-  <p class="intro">OWN THE STREETS. MAKE YOUR STATUS.</p>
-  <div class="menu-actions"><button id="playBtn" class="primary">ENTER THE CITY <span>→</span></button><button id="garageBtn">GARAGE & IDENTITY</button></div>
-  <div class="menu-foot"><span>FREE ROAM · CITY DISTRICT 01</span><span>WASD / ARROWS TO DRIVE</span></div>
+  <p class="intro">MERCEDES-BENZ 190E · 2.5-16 EVOLUTION</p>
+  <div class="menu-actions"><button id="playBtn" class="primary">ENTER THE CITY <span>→</span></button><button id="garageBtn">GARAGE & IDENTITY</button></div><a class="asset-credit" href="https://sketchfab.com/3d-models/mercedes-190e-evo-1982-3d-model-free-15e5576f4b724f2db357165caed3492b" target="_blank" rel="noreferrer">3D model: “Mercedes 190E EVO 1982” by Betier Models · CC BY 4.0</a>
+  <div class="menu-foot"><span>MERCEDES 190E · FREE ROAM</span><span>WASD / ARROWS TO DRIVE</span></div>
 </div>
 <div id="garage" class="panel hidden">
   <button class="close" id="closeGarage">✕</button><div class="eyebrow">PERSONALIZE YOUR RIDE</div><h2>VEHICLE IDENTITY</h2>
@@ -20,12 +20,13 @@
   <button class="primary" id="saveGarage">SAVE CHANGES</button>
 </div>
 <div id="hud" class="hidden">
-  <div class="hud-top"><div class="hud-logo">THANDER <span>STATUS</span></div><div class="location">◉ DOWNTOWN DISTRICT</div><button id="backBtn">EXIT TO MENU</button></div>
+  <div class="hud-top"><div class="hud-logo">THANDER <span>STATUS</span></div><div class="location">◉ MERCEDES 190E · DOWNTOWN DISTRICT</div><button id="backBtn">EXIT TO MENU</button></div>
   <div class="hud-right"><div class="speed"><strong id="speed">000</strong><span>KM/H</span></div><canvas id="minimap" width="150" height="150"></canvas></div>
   <div id="impact" class="impact hidden">IMPACT</div>
   <div class="touch-controls" aria-label="Driving controls"><button data-key="KeyW" aria-label="Accelerate">▲</button><button data-key="KeyA" aria-label="Steer left">◀</button><button data-key="KeyS" aria-label="Brake or reverse">▼</button><button data-key="KeyD" aria-label="Steer right">▶</button><button data-key="KeyH" aria-label="Horn">HORN</button></div>
   <div class="hud-bottom"><div><small>GEAR</small><b id="gear">N</b></div><div><small>TRAFFIC</small><b id="trafficCount">08</b></div><div class="plate-display" id="plateDisplay">THANDER STATUS</div><div class="help">WASD DRIVE · SPACE HANDBRAKE · C CAMERA · H HORN · M AUDIO</div></div>
 </div>
-<div id="loading" class="hidden">BUILDING YOUR CITY…</div>
-<script type="module" src="./game.js?v=4063821"></script>
+<div id="loading" class="hidden">LOADING MERCEDES 190E…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="./game.js?v=mercedes-190e"></script>
 </body></html>
