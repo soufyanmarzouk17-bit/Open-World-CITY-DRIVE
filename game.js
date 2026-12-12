@@ -50,7 +50,8 @@ function applyPaint(color){chosenPaint=color||'#b52b34';for(const m of paintMate
 const wheels=[];
 let plateTexture,plateText,plateMesh;
 const gltfLoader=new GLTFLoader();
-const loadGLB=url=>new Promise((resolve,reject)=>gltfLoader.load(url,resolve,undefined,reject));
+let carLoadError='';
+const loadGLB=url=>new Promise((resolve,reject)=>gltfLoader.load(url,resolve,undefined,error=>{const detail=error?.message||error?.target?.statusText||error?.target?.status||'request failed';reject(new Error(url+' · '+detail))}));
 const carReadyPromise=Promise.all([
  loadGLB('./assets/mercedes-190e.glb'),
  loadGLB('./assets/mercedes-190e-wheel.glb')
@@ -83,7 +84,7 @@ const carReadyPromise=Promise.all([
  plateMesh=new THREE.Mesh(new THREE.PlaneGeometry(.55,.12),new THREE.MeshBasicMaterial({map:plateTexture,side:THREE.DoubleSide}));
  plateMesh.position.set(0,.79,-2.071);plateMesh.rotation.y=Math.PI;car.add(plateMesh);updatePlate(plate);
  return true;
-}).catch(error=>{console.error('Mercedes 190E model failed to load',error);return false});
+}).catch(error=>{carLoadError=error?.message||String(error);console.error('Mercedes 190E model failed to load',error);return false});
 // Traffic cars with simple lane-following AI.
 const traffic=[];const trafficColors=[0xb7bec5,0x9b2927,0x263c58,0xc4a45e,0x33383e];
 function makeTraffic(i){const g=new THREE.Group();const m=mat(trafficColors[i%trafficColors.length],.32,.5);box(1.8,.52,3.7,m,0,.75,0,g);box(1.45,.58,1.65,glass,0,1.28,-.15,g);for(const x of [-.95,.95])for(const z of [-1.15,1.15]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,12),rubber);w.rotation.z=Math.PI/2;w.position.set(x,.38,z);g.add(w)}scene.add(g);const laneX=(i%2?5:-5);g.position.set(laneX,0,-390+i*92);traffic.push({group:g,speed:7+i%4*1.5,dir:i%3===0?-1:1,laneX})}
@@ -121,7 +122,7 @@ function updateSound(forward,braking){
 addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='KeyC'&&!e.repeat)thirdPerson=!thirdPerson;if(e.code==='KeyH'&&!e.repeat)playHorn();if(e.code==='KeyM'&&!e.repeat)soundOn=!soundOn});
 addEventListener('keyup',e=>keys[e.code]=false);document.querySelectorAll('.touch-controls button').forEach(b=>{const code=b.dataset.key;const down=e=>{e.preventDefault();keys[code]=true};const up=e=>{e.preventDefault();keys[code]=false};b.addEventListener('pointerdown',e=>{down(e);if(code==='KeyH')playHorn()});['pointerup','pointercancel','pointerleave'].forEach(evt=>b.addEventListener(evt,up))});
 function updatePlate(text){plate=(text||'THANDER STATUS').trim().slice(0,16);if(plateText){plateText.clearRect(0,0,512,128);plateText.fillStyle='#f1f0e9';plateText.fillRect(0,0,512,128);plateText.fillStyle='#101820';plateText.font='bold 46px Arial';plateText.textAlign='center';plateText.textBaseline='middle';plateText.fillText(plate.toUpperCase(),256,66);plateTexture.needsUpdate=true}$('#plateDisplay').textContent=plate.toUpperCase()}
-function start(){if(started||starting)return;starting=true;initSound();menu.classList.add('hidden');garage.classList.add('hidden');loading.textContent='LOADING MERCEDES 190E…';loading.classList.remove('hidden');carReadyPromise.then(ok=>{starting=false;if(!ok){loading.textContent='MERCEDES MODEL FAILED TO LOAD';setTimeout(()=>{loading.classList.add('hidden');menu.classList.remove('hidden')},2200);return}loading.classList.add('hidden');hud.classList.remove('hidden');started=true})}
+function start(){if(started||starting)return;starting=true;initSound();menu.classList.add('hidden');garage.classList.add('hidden');loading.textContent='LOADING MERCEDES 190E…';loading.classList.remove('hidden');carReadyPromise.then(ok=>{starting=false;if(!ok){$('#modelError').textContent='Mercedes model error: '+carLoadError.slice(0,150);$('#modelError').classList.remove('hidden');setTimeout(()=>{loading.classList.add('hidden');menu.classList.remove('hidden')},2200);return}loading.classList.add('hidden');hud.classList.remove('hidden');started=true})}
 $('#playBtn').onclick=start;$('#garageBtn').onclick=()=>garage.classList.remove('hidden');$('#closeGarage').onclick=()=>garage.classList.add('hidden');
 $('#saveGarage').onclick=()=>{updatePlate($('#plateInput').value);applyPaint($('#paint').value);localStorage.setItem('thander-save',JSON.stringify({plate,paint:chosenPaint}));garage.classList.add('hidden')};
 $('#backBtn').onclick=()=>{started=false;hud.classList.add('hidden');menu.classList.remove('hidden');velocity=0;if(audio){audio.eg.gain.setTargetAtTime(.03,audio.ctx.currentTime,.15);audio.rg.gain.setTargetAtTime(0,audio.ctx.currentTime,.1);audio.tg.gain.setTargetAtTime(0,audio.ctx.currentTime,.1)}};
