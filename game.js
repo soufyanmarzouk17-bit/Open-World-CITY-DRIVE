@@ -39,16 +39,15 @@ for(let gx=-5;gx<5;gx++)for(let gz=-5;gz<5;gz++){
 windowInstances.count=windowCount;windowInstances.instanceMatrix.needsUpdate=true;scene.add(windowInstances);
 function tree(x,z){const g=new THREE.Group();cylinder(.24,.34,2.5,mat(0x70513a),0,1.25,0,g,7);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.65,7,6),mat(0x3e6946));crown.position.y=3.1;g.add(crown);g.position.set(x,0,z);scene.add(g)}
 function lamp(x,z){cylinder(.09,.12,6,mat(0x30363a),x,3,z,scene,8);box(.12,.12,2,mat(0x30363a),x,5.8,z+1);box(.55,.15,.5,mat(0xe9dfbd),x,5.7,z+1.8)}
-for(let p=-450;p<=450;p+=50){tree(p,-17);tree(p,17);if(p%100===0){lamp(p+10,-20);lamp(p-10,20)}}
-for(let p=-450;p<=450;p+=50){tree(-17,p);tree(17,p)}
+for(let p=-450;p<=450;p+=50){if(Math.abs(p%100)===50){tree(p,-17);tree(p,17);tree(-17,p);tree(17,p)}if(p%100===0){lamp(p+10,-20);lamp(p-10,20)}}
 // Main player sports coupe, facing +Z.
 const car=new THREE.Group();scene.add(car);
-const bodyMat=new THREE.MeshStandardMaterial({color:0x10141b,metalness:.78,roughness:.24});
+const bodyMat=new THREE.MeshStandardMaterial({color:0xb52b34,metalness:.42,roughness:.25});
 const trim=mat(0x090d12,.35,.65),headLamp=new THREE.MeshStandardMaterial({color:0xe9f2ff,emissive:0x8da9c7,emissiveIntensity:1.1}),tailLamp=new THREE.MeshStandardMaterial({color:0x9e1720,emissive:0x8d1018,emissiveIntensity:1.3});
 const shellShape=new THREE.Shape();shellShape.moveTo(-.8,-2.28);shellShape.lineTo(.8,-2.28);shellShape.lineTo(1.04,-1.72);shellShape.lineTo(1.1,1.55);shellShape.lineTo(.92,2.25);shellShape.lineTo(-.92,2.25);shellShape.lineTo(-1.1,1.55);shellShape.lineTo(-1.04,-1.72);shellShape.closePath();
 const shellGeo=new THREE.ExtrudeGeometry(shellShape,{depth:.5,steps:1,bevelEnabled:true,bevelSegments:2,bevelSize:.055,bevelThickness:.06});shellGeo.rotateX(Math.PI/2);shellGeo.translate(0,1.31,0);car.add(new THREE.Mesh(shellGeo,bodyMat));
 function panel(points,material){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.material.side=THREE.DoubleSide;car.add(mesh);return mesh}
-const windscreen=new THREE.MeshStandardMaterial({color:0x8faab7,roughness:.18,metalness:.35,transparent:true,opacity:.84});
+const windscreen=new THREE.MeshStandardMaterial({color:0x9db9c7,roughness:.18,metalness:.26,transparent:true,opacity:.88});
 panel([[-.81,1.12,1.02],[.81,1.12,1.02],[.69,1.77,.18],[-.69,1.77,.18]],windscreen);
 panel([[-.86,1.13,-1.14],[.86,1.13,-1.14],[.72,1.76,-1.02],[-.72,1.76,-1.02]],windscreen);
 for(const side of [-1,1]){panel([[side,1.16,-1.1],[side,1.16,.88],[side*.73,1.75,.16],[side*.73,1.75,-.98]],windscreen);box(.055,.045,1.25,trim,side*1.02,1.05,-.12,car);box(.06,.055,.16,chrome,side*1.04,1.43,-.2,car)}
